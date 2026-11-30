@@ -1,0 +1,2586 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>广东高中物理 · 互动思维导图</title>
+    <style>
+:root {
+  color-scheme: light;
+  --page: #edf2f6; --paper: #fff; --ink: #142d43; --muted: #526c80;
+  --line: #d9e3eb; --soft: #f3f7fa; --active: #e3f0f6; --blue: #1b6383;
+  --hero: #102e46; --hero-text: #eaf5fb; --grid: #d4e1ea;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font: 15px/1.6 Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+:root[data-theme="night"] {
+  color-scheme: dark; --page: #0e1e2d; --paper: #14293a; --ink: #edf6ff;
+  --muted: #adc1d1; --line: #344b5e; --soft: #182f43; --active: #244457;
+  --blue: #8dd7f1; --hero: #0b2134; --hero-text: #eaf5fb; --grid: #395267;
+}
+*, *::before, *::after { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: var(--ink) }
+button, input, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer }
+button:disabled { cursor: default; opacity: .42 }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
+button, a { -webkit-tap-highlight-color: transparent }
+button { border: 0; background: none }
+a { color: var(--blue); text-underline-offset: 3px }
+[hidden] { display: none !important }
+.top {
+  position: sticky; top: 0; z-index: 5; min-height: 68px; padding: 0 28px;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand, .top-tools, .brand-name { display: flex; align-items: center; gap: 12px }
+.brand-mark { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 10px; color: white; background: #174463; font: bold 25px/1 Georgia, serif }
+.brand-name { flex-wrap: wrap; gap: 5px 12px; font-weight: 730; font-size: 17px; line-height: 1.25 }
+.brand-name small { color: var(--muted); font-weight: 500; font-size: 12px }
+.action, .tool, .search-button, select {
+  min-height: 36px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 8px; padding: 5px 11px; white-space: nowrap; font-size: 13px;
+}
+.action:hover, .tool:hover, .search-button:hover, select:hover { background: var(--active); border-color: var(--blue) }
+.search-button { display: flex; align-items: center; gap: 9px; min-width: 188px; text-align: left; color: var(--muted) }
+.search-button kbd { margin-left: auto; line-height: 1.45 }
+kbd { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px }
+.search-icon { display: inline-block; width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; flex: none; margin-right: 2px }
+.search-icon::after { content: ""; width: 5px; height: 1.5px; background: currentColor; position: absolute; transform: rotate(45deg); bottom: -2px; right: -4px }
+.shell { display: grid; grid-template-columns: 233px minmax(0, 1fr); max-width: 1750px; margin: auto }
+.rail {
+  position: sticky; top: 68px; height: calc(100dvh - 68px); overflow-y: auto; align-self: start;
+  background: var(--paper); border-right: 1px solid var(--line); padding: 23px 15px 18px;
+}
+.rail h2 { margin: 0 10px 10px; font-size: 13px; color: var(--muted); font-weight: 700 }
+.chapter-list { display: grid; gap: 3px }
+.chapter {
+  width: 100%; min-height: 41px; display: flex; gap: 10px; align-items: center;
+  border: 1px solid transparent; border-radius: 8px; text-align: left; padding: 6px 8px; line-height: 1.42; font-size: 13px;
+}
+.chapter:hover { background: var(--soft) }
+.chapter[aria-current="page"] { background: var(--active); color: var(--blue); border-color: var(--line); font-weight: 750 }
+.ch-num { color: var(--muted); font: 11px var(--mono); min-width: 18px }
+.chapter[aria-current="page"] .ch-num { color: var(--blue) }
+.rail-foot { display: grid; gap: 2px; padding-top: 14px; margin: 15px 3px 0; border-top: 1px solid var(--line) }
+.rail-foot button { text-align: left; min-height: 37px; padding: 6px 8px; border-radius: 8px; color: var(--muted); font-size: 13px }
+.rail-foot button:hover { background: var(--soft); color: var(--ink) }
+.mobile-nav { display: none }
+main { min-width: 0; padding: 26px clamp(18px, 2.45vw, 40px) 24px }
+.hero {
+  isolation: isolate; position: relative; overflow: hidden; display: flex; min-height: 166px; align-items: flex-start; justify-content: space-between;
+  background: var(--hero); color: var(--hero-text); border-radius: 15px; padding: 25px clamp(20px, 3vw, 38px) 26px;
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 41%; opacity: .32;
+  background: linear-gradient(90deg, var(--hero) 4%, transparent 72%), repeating-linear-gradient(0deg, transparent 0 23px, #51819b 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, #51819b 23px 24px);
+}
+.hero::after {
+  content: ""; position: absolute; z-index: -1; width: 384px; aspect-ratio: 1; right: -15px; top: -110px; border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 27px, #86cbeb44 28px 29px, transparent 30px 40px);
+  mask-image: linear-gradient(110deg, #0000, #000 55%);
+}
+.book { display: inline-flex; gap: 7px; align-items: center; border: 1px solid #547388; background: #183c56; color: #d6edf9; padding: 3px 8px; border-radius: 5px; font-size: 11px; letter-spacing: .03em }
+.hero h1 { margin: 8px 0 3px; letter-spacing: -.035em; font-size: clamp(26px, 3vw, 43px); line-height: 1.22; font-weight: 800 }
+.hero p { margin: 8px 0 0; color: #c5dceb; font-size: 14px; overflow-wrap: anywhere }
+.hero-count { align-self: flex-start; flex: none; font: 12px var(--mono); color: #d7e9f3; border: 1px solid #547388; border-radius: 5px; padding: 6px 8px; margin-left: 12px }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(285px, 33%); gap: 16px; margin-top: 17px; align-items: start }
+.map-card, .detail-card, .review, .related { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.card-head { min-height: 58px; padding: 9px 15px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px }
+.card-head h2 { margin: 0; font-size: 15px; font-weight: 750 }
+.map-tools { display: flex; gap: 6px; flex-wrap: wrap }
+.tool { min-height: 31px; padding: 4px 8px; font-size: 12px; line-height: 1.25 }
+.map-scroll {
+  overflow: auto; min-height: 437px; max-height: min(72vh, 740px); display: flex; align-items: safe center;
+  background-color: var(--soft); background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 17px 17px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.map {
+  --connector: #88a9bc; position: relative; min-width: 100%; padding: 29px 22px;
+  display: grid; grid-template-columns: minmax(116px, 29%) minmax(250px, 1fr); align-items: center; gap: 29px;
+}
+:root[data-theme="night"] .map { --connector: #7198af }
+.map-root {
+  min-width: 0; position: relative; text-align: left; padding: 14px 13px; min-height: 86px;
+  background: #17405b; color: #fff; border-radius: 10px; box-shadow: 0 4px 10px #0b243b25;
+  font-size: 17px; line-height: 1.38; font-weight: 750; overflow-wrap: anywhere;
+}
+.map-root.chosen { box-shadow: 0 0 0 3px var(--blue), 0 4px 10px #0b243b25 }
+.map-root::after { content: ""; position: absolute; left: 100%; top: 50%; width: 15px; height: 2px; background: var(--connector) }
+.map-root small { display: block; margin-bottom: 6px; color: #b3dcf0; font-size: 10px; font-weight: 600 }
+.branches { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0 }
+.branch { --branch: #217388; list-style: none; position: relative; min-width: 0 }
+.branch:nth-child(2) { --branch: #3163a4 }
+.branch:nth-child(3) { --branch: #705a97 }
+.branch:nth-child(4) { --branch: #a06031 }
+.branch:nth-child(5) { --branch: #1a7762 }
+.branch:nth-child(6n+6) { --branch: #48758a }
+.branch::before, .branch::after { content: ""; position: absolute; left: -15px; background: var(--connector); pointer-events: none }
+.branch::before { width: 15px; height: 2px; top: 30px }
+.branch::after { width: 2px; top: -14px; bottom: 0 }
+.branch:first-child::after { top: 30px }
+.branch:last-child::after { height: 45px; bottom: auto }
+.branch:only-child::after { display: none }
+.branch-line {
+  min-height: 62px; background: var(--paper); border: 1px solid var(--line); border-inline-start: 3px solid var(--branch);
+  box-shadow: 0 2px 4px #0c374008; border-radius: 9px; display: flex; align-items: center; min-width: 0;
+}
+.branch-line:hover, .branch-line:has(.chosen) { border-color: var(--branch) }
+.branch-copy { padding: 8px 9px; text-align: left; min-width: 0; flex: 1; overflow-wrap: anywhere }
+.branch-copy strong { display: block; line-height: 1.35; font-size: 14px }
+.branch-copy small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.4; color: var(--muted) }
+.branch-toggle {
+  display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; margin: 0 7px 0 1px;
+  border: 1px solid var(--line); border-radius: 7px; font: 18px/1 var(--mono); color: var(--blue);
+}
+.branch-toggle:hover, .leaf:hover, .leaf.chosen { background: var(--active); border-color: var(--blue) }
+.leaves { margin: 0 0 0 15px; list-style: none; padding: 7px 0 0 12px; position: relative; display: grid; gap: 5px }
+.leaves::before { content: ""; position: absolute; left: 0; top: 0; bottom: 15px; width: 1px; background: var(--connector) }
+.leaves li { position: relative }
+.leaves li::before { content: ""; position: absolute; left: -12px; top: 15px; width: 12px; height: 1px; background: var(--connector) }
+.leaf { display: block; border: 1px solid var(--line); background: var(--paper); padding: 5px 9px; border-radius: 7px; text-align: left; font-size: 12px; min-height: 31px; max-width: 100%; overflow-wrap: anywhere }
+.map[data-layout="catalogOrganization"] { display: block }
+.map[data-layout="catalogOrganization"] .map-root { min-height: 52px; margin: 0 0 16px 0; width: 100% }
+.map[data-layout="catalogOrganization"] .map-root small, .map[data-layout="catalogOrganization"] .map-root::after, .map[data-layout="catalogOrganization"] .branch::after { display: none }
+.map[data-layout="catalogOrganization"] .branches { margin-inline-start: 13px; padding-inline-start: 15px; border-inline-start: 2px solid var(--connector) }
+.map-foot { margin: 0; padding: 9px 15px; font-size: 12px; color: var(--muted) }
+.right-stack { display: grid; gap: 13px; min-width: 0 }
+.detail-card .card-head { border-bottom: 1px solid var(--line); min-height: 49px }
+.detail-card .card-head span { color: var(--muted); font-size: 12px }
+.detail-content { padding: 15px 16px 16px }
+.detail-path { margin: 0 0 5px; color: var(--muted); overflow-wrap: anywhere; font-size: 11px }
+.detail-content h3 { font-size: 19px; line-height: 1.35; margin: 0 0 8px; overflow-wrap: anywhere }
+.detail-content p, .detail-content ul, .review p { margin: 0; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere }
+.detail-content ul { padding-inline-start: 19px; margin-top: 9px }
+.detail-content .formula { background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-top: 11px; font-family: var(--mono) }
+.detail-content .condition { margin-top: 10px; color: var(--muted) }
+.condition b { color: var(--blue); font-size: 12px; margin-right: 6px }
+.review, .related { padding: 13px 15px }
+.review h2, .related h2 { font-size: 14px; margin: 0 0 7px }
+.reveal { display: inline-block; margin-top: 8px; padding: 0; color: var(--blue); font-size: 13px; font-weight: 700 }
+.reveal:hover, .related button:hover { text-decoration: underline; text-underline-offset: 3px }
+.review .answer { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line) }
+.related-list { display: grid; gap: 5px }
+.related button { display: block; text-align: left; padding: 1px 0; color: var(--blue); font-size: 12px }
+.page-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px }
+.page-foot p { margin: 0; color: var(--muted); font-size: 11px }
+.page-foot nav { display: flex; gap: 7px }
+dialog {
+  width: min(600px, calc(100% - 28px)); max-height: min(90dvh, 720px); overflow: auto; border: 1px solid var(--line);
+  border-radius: 13px; padding: 0; color: var(--ink); background: var(--paper); box-shadow: 0 15px 70px #081d4b40;
+}
+dialog::backdrop { background: #10283b80 }
+.dialog-head { padding: 12px 17px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.dialog-head h2 { margin: 0; font-size: 17px }
+.dialog-body { padding: 15px 17px }
+.dialog-body p { margin: 0 0 11px; font-size: 14px }
+.dialog-body ul { margin: 0; padding-inline-start: 20px }
+.dialog-body li { margin: 6px 0; overflow-wrap: anywhere }
+.dialog-body label { display: block; margin: 9px 0 3px; font-size: 13px; font-weight: 700 }
+.field { width: 100%; border: 1px solid var(--line); background: var(--soft); padding: 7px 10px; border-radius: 7px }
+textarea.field { min-height: 74px; resize: vertical }
+.dialog-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 13px }
+.primary { background: var(--blue); border-color: var(--blue); color: var(--paper) }
+.primary:hover { color: var(--ink) }
+.match-summary { color: var(--muted); font-size: 12px; margin: 8px 0 }
+.results { display: grid; gap: 4px; max-height: 48dvh; overflow-y: auto; padding: 3px }
+.result { display: grid; gap: 2px; width: 100%; text-align: left; background: var(--soft); border-radius: 7px; padding: 7px 9px; overflow-wrap: anywhere }
+.result:hover { background: var(--active) }
+.result small { color: var(--muted); font-size: 11px }
+#status { position: fixed; z-index: 10; right: 15px; bottom: 15px; max-width: 330px; padding: 8px 13px; border-radius: 8px; background: var(--hero); color: var(--hero-text); font-size: 13px }
+.print-only { display: none }
+@media (min-width: 1550px) { .map { padding-inline: 32px; gap: 41px } .map-root::after { width: 27px } }
+@media (max-width: 1130px) { .shell { grid-template-columns: 191px minmax(0, 1fr) } .workspace { grid-template-columns: minmax(0, 1fr) minmax(238px, 33%) } .map { grid-template-columns: minmax(88px, 28%) minmax(205px, 1fr); padding-inline: 13px } .map-root { padding-inline: 9px; font-size: 15px } }
+@media (max-width: 930px) { .workspace { grid-template-columns: 1fr } .right-stack { grid-template-columns: repeat(2, minmax(0, 1fr)) } .detail-card { grid-column: 1 / -1 } .map-scroll { min-height: 343px } }
+@media (max-width: 660px) {
+  .top { position: static; min-height: 59px; padding: 7px 11px; gap: 5px }
+  .brand { gap: 6px } .brand-mark { width: 31px; height: 31px; font-size: 21px } .brand-name { font-size: 14px } .brand-name small { display: none }
+  .top-tools { gap: 5px } .top-tools button { min-height: 34px; padding: 4px 7px; font-size: 11px }
+  .search-button { min-width: auto; gap: 6px } .search-button kbd { display: none } .search-button .search-icon { display: none }
+  .shell { display: block } .rail { display: none } .mobile-nav { display: block; width: 100%; margin: 0 0 10px }
+  main { padding: 10px 10px 17px } .hero { padding: 14px 12px; min-height: auto; border-radius: 12px }
+  .hero h1 { margin: 7px 0 2px; font-size: clamp(22px, 6vw, 30px) } .hero p { margin-top: 4px; font-size: 12px }
+  .hero-count { font-size: 10px; margin-left: 5px } .book { max-width: 100%; white-space: normal }
+  .workspace { gap: 10px; margin-top: 10px } .card-head { padding: 8px 9px; min-height: 48px } .card-head h2 { font-size: 13px }
+  .map-tools { gap: 4px } .tool { font-size: 11px; padding: 4px 6px }
+  .map-scroll { min-height: 318px; max-height: min(62vh, 570px) } .map { padding: 15px 10px; grid-template-columns: minmax(82px, 26%) minmax(168px, 1fr) }
+  .map-root { font-size: 13px; min-height: 67px } .branch-copy strong { font-size: 12px } .branch-copy small { font-size: 10px }
+  .branch-toggle { flex-basis: 28px; width: 28px; height: 31px; margin-right: 4px } .branch-line { min-height: 62px }
+  .right-stack { grid-template-columns: 1fr; gap: 10px } .detail-card { grid-column: auto }
+  .map-foot { padding: 7px 9px; font-size: 11px }
+}
+@media print {
+  @page { size: A4 landscape; margin: 11mm }
+  :root, :root[data-theme="night"] { color-scheme: light; background: #fff }
+  body { background: #fff; color: #142d43; font: 10pt/1.43 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif }
+  .top, .shell, dialog, #status { display: none !important }
+  .print-only { display: block }
+  .print-sheet { break-after: page; break-inside: avoid; min-height: 177mm }
+  .print-sheet:last-child { break-after: auto }
+  .print-head { border-bottom: 2px solid #17405b; padding: 0 0 6px; margin: 0 0 9px }
+  .print-head small { color: #466478 }
+  .print-head h1 { margin: 2px 0 0; font-size: 20pt }
+  .print-head p { margin: 3px 0 0 }
+  .print-branches { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: 9px 13px }
+  .print-branch { padding: 0 0 0 8px; border-inline-start: 2px solid #5691ac }
+  .print-branch h2 { margin: 0 0 3px; font-size: 12pt }
+  .print-branch p { margin: 3px 0; font-size: 9.2pt; overflow-wrap: anywhere }
+  .print-branch ul { margin: 2px 0 0; padding-inline-start: 16px }
+  .print-formula { color: #0b5774; font-weight: 700 }
+  .print-note { color: #405c70 }
+  .print-quiz { border-top: 1px solid #b0c3ce; margin-top: 10px; font-size: 9pt }
+  .print-quiz p { margin: 4px 0 }
+}
+</style>
+  </head>
+  <body>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">∿</span>
+    <div class="brand-name">高中物理 <small>粤教版 · 互动思维导图</small></div>
+  </div>
+  <div class="top-tools">
+    <button type="button" class="search-button" id="open-search"><span class="search-icon" aria-hidden="true"></span>搜索知识点 <kbd>/</kbd></button>
+    <button type="button" class="action" id="open-settings">设置</button>
+    <button type="button" class="action" id="open-export">导出</button>
+  </div>
+</header>
+<div class="shell">
+  <aside class="rail">
+    <nav aria-label="专题目录">
+      <h2>专题目录</h2>
+      <div id="chapters" class="chapter-list"></div>
+    </nav>
+    <div class="rail-foot">
+      <button type="button" data-experiments>实验索引</button>
+      <button type="button" data-sources>教材与来源</button>
+    </div>
+  </aside>
+  <main>
+    <select id="chapter-select" class="mobile-nav" aria-label="切换专题"></select>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <span id="book" class="book"></span>
+        <h1 id="page-title"></h1>
+        <p id="page-question"></p>
+      </div>
+      <span class="hero-count" id="page-count"></span>
+    </section>
+    <div class="workspace">
+      <section class="map-card" aria-labelledby="map-title">
+        <div class="card-head">
+          <h2 id="map-title">知识导图</h2>
+          <div class="map-tools">
+            <button class="tool" type="button" id="expand">展开全部</button>
+            <button class="tool" type="button" id="collapse">收起分支</button>
+            <button class="tool" type="button" id="open-edit">编辑节点</button>
+          </div>
+        </div>
+        <div class="map-scroll" id="map-scroll">
+          <div id="map" class="map"></div>
+        </div>
+        <p class="map-foot">点击节点看公式和条件，点 ＋ 展开下一级。</p>
+      </section>
+      <div class="right-stack">
+        <section class="detail-card" id="detail" aria-labelledby="detail-heading">
+          <div class="card-head"><h2 id="detail-heading">节点详解</h2><span id="detail-level"></span></div>
+          <div class="detail-content" id="detail-content" aria-live="polite"></div>
+        </section>
+        <section class="review" aria-labelledby="review-heading">
+          <h2 id="review-heading">随堂自测</h2>
+          <p id="quiz-prompt"></p>
+          <button class="reveal" type="button" id="reveal" aria-controls="quiz-answer" aria-expanded="false">查看解析</button>
+          <p id="quiz-answer" class="answer" hidden></p>
+        </section>
+        <section class="related" aria-labelledby="related-heading">
+          <h2 id="related-heading">相关专题</h2>
+          <div id="related" class="related-list"></div>
+        </section>
+      </div>
+    </div>
+    <footer class="page-foot">
+      <p id="attachment-ref"></p>
+      <nav aria-label="翻页">
+        <button type="button" class="tool" id="previous">← 上一页</button>
+        <button type="button" class="tool" id="next">下一页 →</button>
+      </nav>
+    </footer>
+  </main>
+</div>
+<dialog id="search-dialog" aria-labelledby="search-heading">
+  <div class="dialog-head"><h2 id="search-heading">查找知识点</h2><button type="button" class="tool" data-close>关闭</button></div>
+  <div class="dialog-body">
+    <input class="field" id="query" type="search" aria-label="知识点或公式" placeholder="输入「动量」「洛伦兹力」或「Eₖ」" autocomplete="off" />
+    <div class="match-summary" id="match-summary" aria-live="polite"></div>
+    <div id="results" class="results"></div>
+  </div>
+</dialog>
+<dialog id="sources-dialog" aria-labelledby="sources-heading">
+  <div class="dialog-head"><h2 id="sources-heading">教材与来源</h2><button type="button" class="tool" data-close>关闭</button></div>
+  <div class="dialog-body">
+    <p>按广东教育出版社粤教版公开教材的必修、选择性必修六册整理，查阅日期为 2026 年 11 月 29 日。依据截至查阅日可核验的公开数字版。纸质教材以所在学校发放的版本及其版权页为准。</p>
+    <ul>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://book.gjs.cn/index_000.html?from=timeline">广东教育出版社「粤教 e Book」教材目录</a></li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/b10989ae-52a4-4b32-ad3f-0e8867744635.pkg/pdf.pdf">必修第一册</a> · <a target="_blank" rel="noopener noreferrer" href="https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/82919224-5b94-461f-9dd0-84b3c3e1a01a.pkg/pdf.pdf">必修第二册</a> · <a target="_blank" rel="noopener noreferrer" href="https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/b319a84d-10f1-4ba0-8530-9a459f978eff.pkg/pdf.pdf">必修第三册</a></li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://proed3c1c6f-pic9.ysjianzhan.cn/upload/yuejbxb1_1-60.pdf">选择性必修第一册（含目录）</a> · <a target="_blank" rel="noopener noreferrer" href="https://v1.ykt.cbern.com.cn/65/document/1e3b7fe7535a4cb4a8ab1f903f802247/pdf.pdf#page=118">选择性必修第二册（课程目录）</a> · <a target="_blank" rel="noopener noreferrer" href="https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/8260ffe3-5065-4f32-bdc3-dd048f75ff7e.pkg/pdf.pdf">选择性必修第三册</a></li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://pmc.scnu.edu.cn/a/20251208/157.html">华南师范大学物理教材研究基地 · 高中物理教材资源</a></li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=6a2998ffe119ac972940ba33">高等教育出版社 · 2025 年修订物理课标解读</a></li>
+      <li>用户附件《百度网盘打印.pdf》，共 43 页。各专题页脚标出对应原页码。</li>
+    </ul>
+  </div>
+</dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-heading">
+  <div class="dialog-head"><h2 id="settings-heading">显示设置</h2><button type="button" class="tool" data-close>关闭</button></div>
+  <div class="dialog-body">
+    <label for="layout">导图结构</label>
+    <select class="field" id="layout"><option value="logicalStructure">横向逻辑图</option><option value="catalogOrganization">竖向目录图</option></select>
+    <label for="theme">显示主题</label>
+    <select class="field" id="theme"><option value="classic">浅色</option><option value="night">深色</option></select>
+    <div class="dialog-actions"><button class="action" type="button" data-experiments>实验索引</button><button class="action" type="button" data-sources>教材与来源</button></div>
+  </div>
+</dialog>
+<dialog id="export-dialog" aria-labelledby="export-heading">
+  <div class="dialog-head"><h2 id="export-heading">导出</h2><button type="button" class="tool" data-close>关闭</button></div>
+  <div class="dialog-body">
+    <p>在打印窗口选「另存为 PDF」。图片包含当前专题的全部节点标题。</p>
+    <div class="dialog-actions">
+      <button class="action primary" type="button" id="print-all">打印全部 10 页</button>
+      <button class="action" type="button" id="print-page">打印本专题</button>
+      <button class="action" type="button" id="save-png">本专题 PNG</button>
+      <button class="action" type="button" id="save-svg">本专题 SVG</button>
+      <button class="action" type="button" id="save-json">导图数据 JSON</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="edit-dialog" aria-labelledby="edit-heading">
+  <div class="dialog-head"><h2 id="edit-heading">编辑节点</h2><button type="button" class="tool" data-close>关闭</button></div>
+  <form id="edit-form" class="dialog-body">
+    <p id="edit-intro"></p>
+    <label for="edit-title">节点名称</label>
+    <input id="edit-title" class="field" maxlength="75" required />
+    <div id="edit-fields">
+      <label for="edit-subtitle">关键词</label><input id="edit-subtitle" class="field" maxlength="90" />
+      <label for="edit-note">说明</label><textarea id="edit-note" class="field" maxlength="1200"></textarea>
+      <label for="edit-formula">公式</label><input id="edit-formula" class="field" maxlength="240" />
+      <label for="edit-condition">条件或易错点</label><textarea id="edit-condition" class="field" maxlength="360"></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button class="action primary" type="submit">保存修改</button>
+      <button class="action" type="button" id="add-node">添加子节点</button>
+      <button class="action" type="button" id="remove-node">删除节点</button>
+    </div>
+  </form>
+</dialog>
+<div id="status" role="status" hidden></div>
+<div class="print-only" id="print-content"></div>
+<script>
+'use strict';
+const MIND_MAP_TITLE = '广东高中物理互动思维导图';
+const LAYOUT = 'logicalStructure';
+const THEME = 'classic';
+const MIND_MAP_DATA = [
+  {
+    "book": "必修第一册",
+    "source": "原附件第 1–2 页，实验见第 43 页",
+    "question": "怎样从位置随时间的变化，判断速度和加速度？",
+    "tree": {
+      "data": {
+        "text": "直线运动",
+        "uid": "p1"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "先确定研究对象",
+            "uid": "p1b1",
+            "subtitle": "质点、参考系与坐标",
+            "note": "把真实运动转成可计算的坐标变化。研究对象的形状和大小对所求问题影响可忽略时，可视为质点。",
+            "formula": "Δx = x₂ − x₁",
+            "condition": "同一辆车能否视作质点，取决于要研究车程还是能否完全通过短桥。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "参考系与正方向",
+                "uid": "p1b1n1",
+                "note": "先定参考系，再定坐标原点和正方向。换参考系可能改变速度，换正方向会改变分量的符号。",
+                "formula": "",
+                "condition": "一维量的正负描述方向。"
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "位移与路程",
+                "uid": "p1b1n2",
+                "note": "位移只看初末位置，路程是实际轨迹长度。往返同一点，位移为零，路程可以很大。",
+                "formula": "Δx = x₂ − x₁",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "时刻与时间间隔",
+                "uid": "p1b1n3",
+                "note": "第 3 s 初和第 2 s 末是同一时刻；第 3 s 内是从 t = 2 s 到 t = 3 s 的一段时间。",
+                "formula": "Δt = t₂ − t₁",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用三个量描述变化",
+            "uid": "p1b2",
+            "subtitle": "速度、速率与加速度",
+            "note": "先量位置变化，再量速度变化。判断快慢看速率，判断速度变化的快慢看加速度大小。",
+            "formula": "v̄ = Δx/Δt；ā = Δv/Δt",
+            "condition": "加速度方向与速度改变量同向。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "平均速度与平均速率",
+                "uid": "p1b2n1",
+                "note": "平均速度用位移除以时间，平均速率用路程除以时间。瞬时速率是瞬时速度的大小。",
+                "formula": "v̄ = Δx/Δt；平均速率 = s/Δt",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "加速还是减速",
+                "uid": "p1b2n2",
+                "note": "一维运动中，v 与 a 同号时速率增大，异号时速率减小。v = 0 的瞬间还要结合后续运动判断。",
+                "formula": "",
+                "condition": "a＜0 只指向负方向。"
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "单位与数量级",
+                "uid": "p1b2n3",
+                "note": "常用 SI 单位为米、秒、米每秒、米每二次方秒。先统一单位再代入。",
+                "formula": "1 m/s = 3.6 km/h",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "从图像读运动",
+            "uid": "p1b3",
+            "subtitle": "斜率、面积与交点",
+            "note": "斜率表示纵轴量对横轴量的变化率。先确认纵轴画的是位置、速度还是加速度。",
+            "formula": "x–t 的斜率 → v；v–t 的斜率 → a",
+            "condition": "v–t 图像在时间轴下方的面积按负计。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "x–t 图",
+                "uid": "p1b3n1",
+                "note": "直线斜率是恒定速度，曲线切线斜率是瞬时速度。两条位置图线在同一参考系下相交，表示同一时刻在同一位置。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "v–t 图",
+                "uid": "p1b3n2",
+                "note": "斜率是加速度，带符号面积是位移；要算路程，应把各段面积的绝对值相加。速度图线相交表示同一时刻速度相同。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "a–t 图",
+                "uid": "p1b3n3",
+                "note": "加速度随时间累积得到速度变化，带符号面积对应 Δv。与初速度合用就能求末速度。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "加速度恒定时列式",
+            "uid": "p1b4",
+            "subtitle": "匀变速、自由落体与竖直上抛",
+            "note": "式中的 t 取所分析运动段的时长。先给 v₀、v、a 和 Δx 规定同一正方向，再按题目所缺的量选公式。",
+            "formula": "v = v₀ + at；Δx = v₀t + ½at²；v² − v₀² = 2aΔx",
+            "condition": "用平方关系解 v 时，方向要回到运动情境判断。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "匀速与匀变速",
+                "uid": "p1b4n1",
+                "note": "a = 0 时可用 Δx = vt。恒加速且 Δt 相等时，相邻时间段的位移差相等。",
+                "formula": "Δx₂ − Δx₁ = a(Δt)²",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "自由落体与竖直上抛",
+                "uid": "p1b4n2",
+                "note": "忽略空气阻力，近地面 a 始终竖直向下。由静止释放是自由落体；上抛到最高点时瞬时速度为零。",
+                "formula": "自由落体（向下为正）h = ½gt²",
+                "condition": "上抛最高点仍有重力加速度。"
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：纸带测加速度",
+                "uid": "p1b4n3",
+                "note": "按打点频率和所取点间隔确定 Δt，用对称区间平均速度估计中间时刻的速度，再用 v–t 图的斜率求 a。",
+                "formula": "vᵢ ≈ (xᵢ₊₁ − xᵢ₋₁)/(2Δt)",
+                "condition": "计时器打点周期与相邻计数点间隔需分别确认。"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "v–t 图像在 t 轴下方，而且直线斜率为正。物体开始阶段是在加速还是减速？",
+      "answer": "减速。此时 v＜0、a＞0，方向相反，速率减小。速度跨过零后若 a 保持为正，物体改为正向加速。"
+    },
+    "related": [
+      1,
+      2
+    ]
+  },
+  {
+    "book": "必修第一册",
+    "source": "原附件第 3–10、43 页",
+    "question": "怎样从受力判断物体下一刻的运动？",
+    "tree": {
+      "data": {
+        "text": "力与牛顿运动定律",
+        "uid": "p2"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "先辨认每一个力",
+            "uid": "p2b1",
+            "subtitle": "重力、弹力和摩擦力",
+            "note": "先圈出研究对象，再为受力图中每个力找到施力物体。接触力要看接触状态、形变和相对运动。",
+            "formula": "G = mg；F弹 = k|x|",
+            "condition": "力的方向取决于相互作用。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "重力与弹力",
+                "uid": "p2b1n1",
+                "note": "近地面重力竖直向下，支持力通常垂直于接触面，轻绳拉力沿绳指向绳收紧的一侧。线性弹簧在弹性限度内满足胡克定律。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "摩擦力",
+                "uid": "p2b1n2",
+                "note": "静摩擦沿接触面，阻碍相对滑动趋势，大小由动力学条件确定。滑动摩擦阻碍接触面的相对滑动。",
+                "formula": "0 ≤ fₛ ≤ fₛ,max；fₖ = μₖN",
+                "condition": "临界滑动时才取最大静摩擦力。"
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：弹簧的劲度系数",
+                "uid": "p2b1n3",
+                "note": "逐次改变悬挂重物，记录平衡时弹簧伸长量。在线性范围画 F–x 图，斜率给出劲度系数。",
+                "formula": "k = ΔF/Δx",
+                "condition": "横轴应取伸长量或用斜率消除原长影响。"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "把力转成合力",
+            "uid": "p2b2",
+            "subtitle": "共点力的合成与平衡",
+            "note": "用平行四边形合成矢量，或选坐标轴后按分量代数求和。合力为零时，物体的速度保持不变。",
+            "formula": "∑Fₓ = 0；∑Fᵧ = 0（平动平衡）",
+            "condition": "把力和它的分量同时列入求和会重复计算。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "正交分解",
+                "uid": "p2b2n1",
+                "note": "轴常选沿加速度或沿斜面。若夹角 θ 从 x 轴起量，分量大小按 Fx = Fcosθ、Fy = Fsinθ 求，并按方向填正负。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "平衡力与作用反作用",
+                "uid": "p2b2n2",
+                "note": "平衡力作用在同一物体上；一对作用力与反作用力分别作用在两个物体上，等大反向，同种性质。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：验证平行四边形定则",
+                "uid": "p2b2n3",
+                "note": "保持橡皮条结点位置一致，用两只测力计拉与一只测力计拉分别实现同一作用效果，比较合成结果。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用定律连接力和运动",
+            "uid": "p2b3",
+            "subtitle": "惯性与瞬时关系",
+            "note": "惯性系中合力决定同一时刻的加速度。质量衡量惯性，速度要结合初始状态和运动历程才能确定。",
+            "formula": "∑F⃗ = ma⃗；1 N = 1 kg·m/s²",
+            "condition": "匀速直线运动允许同时受到多个平衡的力。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "牛顿第一定律",
+                "uid": "p2b3n1",
+                "note": "物体在不受力的情况下保持静止或匀速直线运动；受多力但合力为零时，由第二定律也得到 a = 0。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "牛顿第二与第三定律",
+                "uid": "p2b3n2",
+                "note": "第二定律连通合外力、质量和加速度；第三定律用来把两个研究对象间的相互作用配对。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：探究 a、F、m",
+                "uid": "p2b3n3",
+                "note": "用控制变量法固定质量考查 a–F，再固定合外力考查 a–1/m。用悬挂物重力近似拉力时，需检查悬挂质量远小于小车质量的条件。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "按运动情境选对象",
+            "uid": "p2b4",
+            "subtitle": "连接体、斜面、超重与失重",
+            "note": "求整体加速度时可把多个物体作为系统，系统内互相作用的力成对抵消；求内力时再隔离其中一个物体。",
+            "formula": "",
+            "condition": "必须结合约束判断能否一起运动。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "连接与临界",
+                "uid": "p2b4n1",
+                "note": "沿同一直线、轻绳绷紧且绳长不变的常见模型，两端沿绳的加速度大小相同。绳松弛的临界对应拉力为零。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "斜面与摩擦",
+                "uid": "p2b4n2",
+                "note": "取沿面和垂直面为轴。常见静止斜面的重力分量是 mg sinθ 与 mg cosθ，支持力仍由垂直面的方程求。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "超重、失重与完全失重",
+                "uid": "p2b4n3",
+                "note": "水平秤竖直向上为正时 N = m(g + aᵧ)。N 大于 mg 为超重，小于 mg 为失重，N = 0 为完全失重。",
+                "formula": "N = m(g + aᵧ)",
+                "condition": "由加速度方向判断。"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "电梯向下运动但正在减速，乘客对秤的压力大于还是小于重力？",
+      "answer": "大于重力。电梯向下减速意味着加速度向上，N − mg = ma＞0。乘客对秤的压力与秤对乘客的支持力等大。"
+    },
+    "related": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "book": "必修第二册",
+    "source": "原附件第 11–15、39 页，实验见第 43 页",
+    "question": "怎样用分运动和径向受力，理解抛体、转弯与卫星？",
+    "tree": {
+      "data": {
+        "text": "曲线运动与万有引力",
+        "uid": "p3"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "把曲线拆成分运动",
+            "uid": "p3b1",
+            "subtitle": "速度切线与运动合成",
+            "note": "合运动和分运动共享时间；位置、速度和加速度可以按同一组轴分解。合力存在垂直于速度的分量时，速度方向在变。",
+            "formula": "",
+            "condition": "两个分速度要作矢量合成。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "合力与轨迹",
+                "uid": "p3b1n1",
+                "note": "速度沿轨迹切线。合加速度的切向分量改变速率，法向分量改变方向。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "平抛运动",
+                "uid": "p3b1n2",
+                "note": "忽略空气阻力，取发射点为原点、竖直向下为正。水平方向匀速，竖直方向自由落体。",
+                "formula": "x = v₀t；y = ½gt²；vᵧ = gt",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "斜抛与平抛实验",
+                "uid": "p3b1n3",
+                "note": "斜抛分别处理水平初速度和竖直初速度；平抛实验可用等时间间隔的位置检验水平等步长及竖直位移差规律。",
+                "formula": "x = v₀ₓt；y = v₀ᵧt + ½aᵧt²",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "转弯需要径向加速度",
+            "uid": "p3b2",
+            "subtitle": "圆周运动与离心现象",
+            "note": "先画指向圆心的方向，再计算各力在这一方向上的合力。速度方向始终切于圆周。",
+            "formula": "v = ωr；ω = 2π/T；aₙ = v²/r = ω²r",
+            "condition": "向心力是实际受力的径向合力。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "匀速与非匀速圆周运动",
+                "uid": "p3b2n1",
+                "note": "匀速圆周运动速率恒定，aₙ 的方向不断变化。速率也变化时，还需要切向加速度。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "水平弯道与离心",
+                "uid": "p3b2n2",
+                "note": "平直水平弯道上，可由静摩擦提供所需向心力。径向约束不足时，物体偏离原圆轨迹。",
+                "formula": "所需径向力 = mv²/r",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "竖直圆周临界",
+                "uid": "p3b2n3",
+                "note": "轻绳模型在最高点临界张力为零，mg = mv²/r。刚性杆可拉也可推，最高点条件需按约束重新判断。",
+                "formula": "轻绳临界 v = √(gr)",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用引力解释轨道",
+            "uid": "p3b3",
+            "subtitle": "开普勒定律、引力与卫星",
+            "note": "两体之间引力沿连心线；球对称天体外部可按质量集中于球心计算。圆轨道模型中由引力提供向心力。",
+            "formula": "F = GMm/r²；v = √(GM/r)；T = 2π√(r³/GM)",
+            "condition": "距地心 r = R + h。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "开普勒三定律",
+                "uid": "p3b3n1",
+                "note": "行星轨道为椭圆，太阳位于一焦点；日行连线相等时间扫过相等面积；绕同一中心天体，轨道半长轴 a 的三次方与周期平方之比相同。",
+                "formula": "a³/T² = 常量",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "近地速度与同步卫星",
+                "uid": "p3b3n2",
+                "note": "理想近地圆轨道速度约 7.9 km/s。地球同步轨道周期等于地球自转恒星日；地球静止卫星还须在赤道上空顺向做圆周运动。",
+                "formula": "g ≈ GM/R²（忽略自转）",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "宇宙速度与失重",
+                "uid": "p3b3n3",
+                "note": "近地面理想模型，地球逃逸速度约 11.2 km/s；常见第三宇宙速度约 16.7 km/s，采用从地球沿有利方向出发的理想条件。轨道失重来自共同自由落体。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "经典力学的适用范围",
+            "uid": "p3b4",
+            "subtitle": "相对论时空观及宇宙认识",
+            "note": "低速、弱引力条件下牛顿力学给出很好的近似。狭义相对论以相对性原理和真空光速不变为基础。",
+            "formula": "γ = 1/√(1 − v²/c²)",
+            "condition": "时间膨胀与长度收缩要明确比较的参考系。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "时间与长度",
+                "uid": "p3b4n1",
+                "note": "运动钟相对于观察者的时间间隔为 Δt = γΔτ；沿运动方向量得的长度 L = L₀/γ，横向长度无这一收缩。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "广义相对论与观测",
+                "uid": "p3b4n2",
+                "note": "知道引力与时空几何的关联，可以用引力透镜等观测现象作为例子；星系红移、宇宙微波背景等与宇宙演化联系。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "两颗卫星绕同一中心天体做圆周运动，轨道半径较大的卫星速度与周期怎样？",
+      "answer": "线速度较小，周期较长。由 GM/r² = v²/r 得 v ∝ r⁻¹ᐟ²，再由 T = 2πr/v 得 T ∝ r³ᐟ²。"
+    },
+    "related": [
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "book": "必修第二册 · 选择性必修第一册",
+    "source": "原附件第 16–20、43 页",
+    "question": "什么时候用牛顿定律，什么时候用能量或动量？",
+    "tree": {
+      "data": {
+        "text": "功、能与动量",
+        "uid": "p4"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "先算力如何传递能量",
+            "uid": "p4b1",
+            "subtitle": "功与功率",
+            "note": "功跟力在位移方向上的分量有关。功率衡量做功快慢；求瞬时功率用同一时刻的速度。",
+            "formula": "W = Fs cosθ（恒力）；P̄ = W/Δt；P = Fv cosθ",
+            "condition": "力与位移或速度垂直时，对应的功或瞬时功率为零。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "正功、负功与零功",
+                "uid": "p4b1n1",
+                "note": "同向分量做正功，逆向做负功。恒力可用 W = Fs cosθ；变力需要结合图像或其他定理。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "额定功率与牵引",
+                "uid": "p4b1n2",
+                "note": "沿运动方向的牵引力在功率恒定时满足 F = P/v。阻力恒定、达到匀速时有 P = f v。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用能量比较初末状态",
+            "uid": "p4b2",
+            "subtitle": "动能定理与机械能守恒",
+            "note": "动能定理用所有力的总功；机械能要把选定系统的动能和势能一起计入。",
+            "formula": "W合 = ΔEₖ；Eₖ = ½mv²；Eₚ重 = mgh；Eₚ弹 = ½kx²",
+            "condition": "势能零点可选，势能差决定能量变化。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "哪些功改变势能",
+                "uid": "p4b2n1",
+                "note": "近地面重力做功等于重力势能的减少量；线性弹簧的弹力做功等于弹性势能的减少量。",
+                "formula": "W重 = −ΔEₚ重；W弹 = −ΔEₚ弹",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "守恒与转化",
+                "uid": "p4b2n2",
+                "note": "只有已计入势能的保守力做功，或其余力的总功为零时，系统机械能守恒。若系统发生摩擦耗散时，把内能变化纳入总能量账。",
+                "formula": "Δ(Eₖ + Eₚ) = W其余力",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：验证机械能守恒",
+                "uid": "p4b2n3",
+                "note": "用纸带或光电门测速度和高度变化，比较重力势能减少量与动能增加量，并考虑阻力、计时和长度读数误差。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：探究动能定理",
+                "uid": "p4b2n4",
+                "note": "在同一小车从静止启动的模型中，用相同拉伸量的橡皮筋及其条数控制做功倍数，读纸带测出作用结束后的速度，比较 W 与 v² 的关系。",
+                "formula": "",
+                "condition": "一条橡皮筋的拉力随伸长量改变，须保持每条橡皮筋的做功条件一致。"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用冲量比较速度变化",
+            "uid": "p4b3",
+            "subtitle": "冲量、动量与动量定理",
+            "note": "动量是矢量。冲量累计的是力对时间的作用，动量定理既可对单个物体使用，也可对选定系统使用。",
+            "formula": "p⃗ = mv⃗；I⃗合 = Δp⃗；恒力 I⃗ = F⃗Δt",
+            "condition": "一维碰撞先选正方向，再给速度赋号。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "动量守恒条件",
+                "uid": "p4b3n1",
+                "note": "系统所受外力总冲量为零时，总动量守恒。某方向外力冲量为零，只能保证该方向的分量守恒。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "碰撞、反冲与验证",
+                "uid": "p4b3n2",
+                "note": "弹性碰撞时总动能与总动量均守恒；非弹性碰撞动能通常减少。反冲抓住系统初、末总动量。实验用小车与光电门测碰撞前后速度。",
+                "formula": "∑p初 = ∑p末（满足条件时）",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "根据已知量选方法",
+            "uid": "p4b4",
+            "subtitle": "瞬时、过程与多阶段",
+            "note": "求某一时刻的受力或加速度用牛顿定律；已知位移或高度优先尝试能量；碰撞、冲击或给定作用时间时优先尝试动量。",
+            "formula": "",
+            "condition": ""
+          },
+          "children": [
+            {
+              "data": {
+                "text": "多阶段例：碰撞后上升",
+                "uid": "p4b4n1",
+                "note": "碰撞阶段用系统动量守恒；随后若无非保守力净功，上升阶段用机械能守恒。每次换阶段都重新划定系统和始末状态。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "两物体碰后粘在一起。系统所受外力总冲量可忽略。碰撞中哪些量守恒？",
+      "answer": "总动量守恒。相对运动造成的机械能损失可转化为内能、声等，总能量守恒；总动能一般减小。"
+    },
+    "related": [
+      1,
+      2,
+      8
+    ]
+  },
+  {
+    "book": "必修第三册",
+    "source": "原附件第 21–26 页",
+    "question": "怎样同时用电场的力和能量，判断带电粒子的运动？",
+    "tree": {
+      "data": {
+        "text": "静电场与带电粒子",
+        "uid": "p5"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "从电荷到相互作用",
+            "uid": "p5b1",
+            "subtitle": "电荷守恒与库仑定律",
+            "note": "摩擦、接触和感应可以改变物体的带电状态。封闭系统的总电荷守恒；库仑力方向沿点电荷连线。",
+            "formula": "F = k|q₁q₂|/r²",
+            "condition": "库仑定律用于真空中静止点电荷，空气中可常作近似。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "电荷量子化",
+                "uid": "p5b1n1",
+                "note": "通常讨论的物体电荷量以元电荷 e 为单位，电子电荷为 −e。起电过程中电荷在物体间转移或重新分布。",
+                "formula": "e = 1.60 × 10⁻¹⁹ C",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "静电感应与静电平衡",
+                "uid": "p5b1n2",
+                "note": "静电平衡时导体内部电场为零，导体等势，外表面附近电场垂直于表面。可据此理解静电屏蔽和静电防护。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用电场强度描述受力",
+            "uid": "p5b2",
+            "subtitle": "方向、叠加与电场线",
+            "note": "场强由源电荷与位置决定，方向规定为正试探电荷受力方向。多个源产生的场强按矢量相加。",
+            "formula": "E⃗ = F⃗/q；真空中点电荷场强大小 E = k|Q|/r²",
+            "condition": "负电荷受力方向与场强相反。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "电场线",
+                "uid": "p5b2n1",
+                "note": "切线给场强方向，疏密定性反映场强大小；静电场线不相交、不闭合。从正电荷或无穷远出发，指向负电荷或无穷远。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "匀强场",
+                "uid": "p5b2n2",
+                "note": "各点场强的方向和大小都相同，可用等间距平行线表示。平行板边缘附近常需考虑边缘效应。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用电势描述能量",
+            "uid": "p5b3",
+            "subtitle": "电势差、等势面与电势能",
+            "note": "先定 U_AB = φ_A − φ_B，再代入带符号的 q。把受力与能量两个视角对齐，就能判断正负电荷的不同表现。",
+            "formula": "Eₚ = qφ；W_AB = qU_AB = −ΔEₚ",
+            "condition": "沿场强方向电势降低。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "等势面与匀强关系",
+                "uid": "p5b3n1",
+                "note": "在同一等势面内移动，静电力做功为零。匀强场中有 U_AB = Ed，d 取 A 到 B 位移在场强方向的有向投影。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "加速与偏转",
+                "uid": "p5b3n2",
+                "note": "只受电场力时 W_AB = ΔEₖ。垂直于匀强电场入射时，初速度方向匀速，场强轴上以有向加速度 a = qE/m 匀加速。",
+                "formula": "qU_AB = ½m(v_B² − v_A²)",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用电容存储电荷与能量",
+            "uid": "p5b4",
+            "subtitle": "电容器、平行板及状态对比",
+            "note": "Q 取一个极板所带电荷量的绝对值。改变极板间距或介质前，先判断电源是否仍连接。",
+            "formula": "C = Q/U；平行板 C ≈ εS/d",
+            "condition": "接理想电源时 U 固定，隔离且不漏电时 Q 固定。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "平行板对比",
+                "uid": "p5b4n1",
+                "note": "忽略边缘效应。断开电源、增大 d 时 C 减小、U 增大且 E 近似不变；连理想电源时 U 固定，E 随 d 增大而减小。",
+                "formula": "E ≈ U/d",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实际应用",
+                "uid": "p5b4n2",
+                "note": "触摸或压力可改变电容结构，从电信号反推出几何变化。静电除尘、屏蔽和接地依赖不同的电荷与场分布。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "电子沿匀强电场方向运动。只受电场力时，电子动能和电势能怎样变化？",
+      "answer": "电子带负电，受力与速度反向，电场力做负功，动能减小、电势能增大。沿电场方向电势降低，负电荷的 qφ 增大。"
+    },
+    "related": [
+      2,
+      3,
+      6
+    ]
+  },
+  {
+    "book": "必修第三册 · 选择性必修第二册（传感器）",
+    "source": "原附件第 27–29、43 页",
+    "question": "电源怎样驱动电流，怎样用图像测出电路未知量？",
+    "tree": {
+      "data": {
+        "text": "恒定电流与电路实验",
+        "uid": "p6"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "从电荷输运到电阻",
+            "uid": "p6b1",
+            "subtitle": "电流、导体电阻与伏安特性",
+            "note": "电流方向按正电荷定向移动的方向规定。欧姆定律常用于温度等条件一定的欧姆导体。",
+            "formula": "I = Δq/Δt；I = nqSv（q 取大小）；R = ρℓ/S",
+            "condition": "电阻率与材料和温度有关。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "欧姆与非欧姆元件",
+                "uid": "p6b1n1",
+                "note": "R = U/I 可表该工作点的电阻。欧姆导体的 U–I 图是过原点的直线，非线性元件某点的电阻要用 U/I。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "串联与并联",
+                "uid": "p6b1n2",
+                "note": "串联各处电流相同、总电压等于分电压之和；并联支路电压相同、干路电流等于支路电流之和。",
+                "formula": "R串 = ∑Rᵢ；1/R并 = ∑(1/Rᵢ)",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "加上电源和内阻",
+            "uid": "p6b2",
+            "subtitle": "闭合电路欧姆定律",
+            "note": "电动势对应电源内部非静电力对单位正电荷做的功。当电源向外供电时，路端电压随电流增大而减小。",
+            "formula": "E = W非静电/q；U = E − Ir；纯电阻外路 I = E/(R + r)",
+            "condition": "开路近似测 E；短路电流大。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "路端电压图像",
+                "uid": "p6b2n1",
+                "note": "纵轴 U、横轴 I。纵截距为 E，斜率为 −r；外接负载变化使工作点沿特性直线移动。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "电源与能量账",
+                "uid": "p6b2n2",
+                "note": "电源总功率 EI，内阻热功率 I²r，外路得到 UI。由比值 U/E 可求电源对外供电的效率。",
+                "formula": "EI = UI + I²r",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "分清总功与电热",
+            "uid": "p6b3",
+            "subtitle": "电功率、焦耳定律及能量转化",
+            "note": "电功是电路获得的总电能，电热仅是其中转化成内能的部分。纯电阻电路中两者相等。",
+            "formula": "W = UIt；P = UI；Q = I²Rt",
+            "condition": "电动机正常转动时，UI 包含机械输出等功率。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "测量接法",
+                "uid": "p6b3n1",
+                "note": "用电流表内接时测得电压包括电流表压降，测得电阻偏大；外接时电流表读数包括电压表支路电流，测得电阻偏小。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "电表改装与仪器",
+                "uid": "p6b3n2",
+                "note": "用小量程电流表改电压表需串联电阻，改大量程电流表需并联分流电阻。万用表电阻挡测量前先断开被测元件电源。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用实验反求参数",
+            "uid": "p6b4",
+            "subtitle": "金属丝电阻率、电源与曲线",
+            "note": "作图时明确横纵轴与单位，再把斜率、截距对应到物理量。将接线误差和读数误差分别追踪。",
+            "formula": "ρ = RS/ℓ；S = πd²/4",
+            "condition": "电路接好并检查后再闭合开关。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "电阻率与小灯泡",
+                "uid": "p6b4n1",
+                "note": "多次测量金属丝的直径和有效长度，并用伏安法求 R。描绘小灯泡曲线时逐步改变工作电压，控制在额定范围。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "测电源电动势和内阻",
+                "uid": "p6b4n2",
+                "note": "改变外电阻，记录多组 U、I，拟合直线。估计电表内阻和接线限制造成的偏差。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "逻辑电路与传感器",
+                "uid": "p6b4n3",
+                "note": "与、或、非可用 0、1 表示输入和输出关系。热敏、光敏等元件把温度、光等变化变成可测的电信号。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "闭合电路的 U–I 拟合直线，纵截距 3.0 V、斜率 −0.50 V/A。电动势和内阻是多少？",
+      "answer": "电动势 E = 3.0 V，内阻 r = 0.50 Ω。把 U = E − Ir 和 y = b + kx 对应，斜率是 −r。"
+    },
+    "related": [
+      4,
+      6,
+      7
+    ]
+  },
+  {
+    "book": "必修第三册 · 选择性必修第二册",
+    "source": "原附件第 30–32 页",
+    "question": "磁场怎样改变导线或粒子的运动方向？",
+    "tree": {
+      "data": {
+        "text": "磁场与带电粒子",
+        "uid": "p7"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "从磁现象到磁感应强度",
+            "uid": "p7b1",
+            "subtitle": "磁源、磁感线与磁通量",
+            "note": "磁体和电流能产生磁场。小磁针 N 极的指向定义当地磁场方向，磁感线是闭合曲线。",
+            "formula": "B = F/(Iℓ)（导线垂直于 B）；Φ = BS cosθ（匀强场）",
+            "condition": "θ 是 B 与面法线的夹角。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "大小、单位与叠加",
+                "uid": "p7b1n1",
+                "note": "B 是矢量，单位为特斯拉 T；各场源贡献按矢量相加。磁通量单位是韦伯 Wb，计算前规定面法线。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "电流磁场与地磁",
+                "uid": "p7b1n2",
+                "note": "用安培定则判断直导线、线圈和通电螺线管产生的磁场方向。地磁与地理磁极方向的对应可结合磁针判断。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "从磁场到通电导线",
+            "uid": "p7b2",
+            "subtitle": "安培力",
+            "note": "受力方向同时垂直于电流方向与磁场方向，可按左手定则判断。直导线平行于磁场时所受安培力为零。",
+            "formula": "F = BIℓ sinθ（匀强场中的直导线）",
+            "condition": ""
+          },
+          "children": [
+            {
+              "data": {
+                "text": "导线与线框",
+                "uid": "p7b2n1",
+                "note": "线框各边分别求安培力，再看合力与力矩。匀强磁场内闭合通电线框的合力为零，仍可能发生转动。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "从磁场到单个带电粒子",
+            "uid": "p7b3",
+            "subtitle": "洛伦兹力",
+            "note": "运动电荷受磁场力的方向垂直于速度。负电荷的受力方向与按正电荷判出的方向相反。",
+            "formula": "F = |q|vB sinθ",
+            "condition": "磁场力对运动电荷不做功。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "垂直、平行和斜入射",
+                "uid": "p7b3n1",
+                "note": "垂直入射在匀强场内做匀速圆周运动；平行入射不受磁场力；斜入射可分解为沿场匀速和平面内匀速圆周运动。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "圆轨道与边界",
+                "uid": "p7b3n2",
+                "note": "垂直入射时由 |q|vB = mv²/r 求半径。先定弯曲方向，再用速度垂线找圆心，用圆心角求在磁场中的时间。",
+                "formula": "r = mv/(|q|B)；T = 2πm/(|q|B)；t = θT/(2π)",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用电场与磁场控制轨迹",
+            "uid": "p7b4",
+            "subtitle": "速度选择器、质谱与回旋加速",
+            "note": "电场可造成动能变化，磁场主要偏转轨迹。组合装置可按区域依次列方程。",
+            "formula": "",
+            "condition": ""
+          },
+          "children": [
+            {
+              "data": {
+                "text": "速度选择与质谱",
+                "uid": "p7b4n1",
+                "note": "电场、磁场正交且受力相反，直行粒子满足 |q|E = |q|vB。进入后续磁场的粒子，按半径与质荷比关系分离。",
+                "formula": "v = E/B",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "回旋加速器",
+                "uid": "p7b4n2",
+                "note": "电场在间隙加速，磁场在盒内使粒子转弯。非相对论近似下回旋周期与速率无关。",
+                "formula": "T = 2πm/(|q|B)",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "电子垂直进入匀强磁场，速率变大还是保持？换成两倍入射速度，半径怎样？",
+      "answer": "磁场力垂直于速度，速率保持。r = mv/(|q|B)，同一电子在同一磁场中改用两倍入射速率，半径也变为两倍。"
+    },
+    "related": [
+      2,
+      4,
+      7
+    ]
+  },
+  {
+    "book": "选择性必修第二册",
+    "source": "原附件第 33–38、43 页",
+    "question": "磁通量怎样转成电动势，电能如何输送？",
+    "tree": {
+      "data": {
+        "text": "电磁感应、交流与电磁波",
+        "uid": "p8"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "先判断磁通量是否变化",
+            "uid": "p8b1",
+            "subtitle": "感应成立条件与楞次定律",
+            "note": "穿过回路所围面积的磁通量改变会产生感应电动势；要形成持续于变化过程中的感应电流，导电回路还须闭合。",
+            "formula": "Φ = BS cosθ（匀强场）",
+            "condition": "方向判断看原磁通的变化趋势。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "楞次判断顺序",
+                "uid": "p8b1n1",
+                "note": "确定原磁场方向 → 判断磁通增减 → 判感应电流的磁场方向 → 用安培定则反推电流。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "感应方向实验",
+                "uid": "p8b1n2",
+                "note": "让磁体相对线圈靠近或远离。先标定检流计偏转对应的电流方向，再结合线圈绕向核对楞次定律。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "再算感应电动势",
+            "uid": "p8b2",
+            "subtitle": "法拉第定律、动生电动势与自感",
+            "note": "每匝磁通量变化相同时，电动势大小与匝数、磁通变化率成正比。",
+            "formula": "平均 |ℰ| = n|ΔΦ/Δt|；正交切割 ℰ = Bℓv",
+            "condition": "Bℓv 直接适用于 B、ℓ、v 两两垂直的匀强场情形。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "切割与能量",
+                "uid": "p8b2n1",
+                "note": "动生问题先判切割方向，再结合电阻求 I；导体若匀速运动，外力克服安培力的功可与电路耗散对应。",
+                "formula": "闭合单回路 I = ℰ/R总",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "自感、互感与涡流",
+                "uid": "p8b2n2",
+                "note": "自身电流变化引起自感，另一线圈受其磁通变化产生互感。导体中可出现涡流，既可用来加热，也可通过叠片减小损耗。",
+                "formula": "自感电动势大小 |ℰ| = L|ΔI/Δt|（平均）",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "把感应变成可输送的电能",
+            "uid": "p8b3",
+            "subtitle": "正弦交流、变压器与输电",
+            "note": "正弦交流有效值按相同时间在同一电阻上产生同样热量定义。额定电压通常用有效值。",
+            "formula": "U有效 = U峰/√2；I有效 = I峰/√2（正弦交流）",
+            "condition": "算电能和热功率使用有效值。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "交流发电与示波器",
+                "uid": "p8b3n1",
+                "note": "线圈在匀强磁场中匀速转动产生正弦电动势。用示波器读出周期与峰值，再区分峰峰值、峰值和有效值。",
+                "formula": "ℰ峰 = nBSω；f = 1/T",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "理想变压器",
+                "uid": "p8b3n2",
+                "note": "两线圈共用交变磁通。理想情况下按匝数比求电压，单一副线圈时按功率相等求电流。",
+                "formula": "U₁/U₂ = n₁/n₂；U₁I₁ = U₂I₂（常见纯电阻负载）",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "远距离输电",
+                "uid": "p8b3n3",
+                "note": "输送功率和线路电阻一定时，提高输电电压能降低电流和线路热损耗。",
+                "formula": "P损 = I²R线",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "从变化的场到传播",
+            "uid": "p8b4",
+            "subtitle": "电磁振荡、电磁波与传感",
+            "note": "变化的电场、磁场可以在空间传播。电磁波可在真空传播，机械波依赖介质。",
+            "formula": "c = λf（真空）；f₀ = 1/(2π√LC)（理想 LC）",
+            "condition": ""
+          },
+          "children": [
+            {
+              "data": {
+                "text": "频谱与通信",
+                "uid": "p8b4n1",
+                "note": "按频率认识无线电波、红外、可见光、紫外、X 射线和 γ 射线。发射、传播、接收环节借助调制、选频和解调等过程。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "传感器与控制",
+                "uid": "p8b4n2",
+                "note": "传感器将被测量转为可读信号，再经电路处理或触发控制；可联系门磁、温控与光控。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "线圈内向纸外的磁通量正在增大。从正对纸面的一侧看，感应电流方向是什么？",
+      "answer": "顺时针。向外磁通量增加，感应电流产生向纸内的磁场以阻碍这种变化，再用安培定则确定电流方向。"
+    },
+    "related": [
+      5,
+      6,
+      8
+    ]
+  },
+  {
+    "book": "选择性必修第一册",
+    "source": "教材补充专题，原附件第 43 页有单摆与光学实验",
+    "question": "一个质点的振动，怎样变成空间中的波？光又怎样传播？",
+    "tree": {
+      "data": {
+        "text": "机械振动、波与光",
+        "uid": "p9"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "先看单个振子的往复",
+            "uid": "p9b1",
+            "subtitle": "简谐运动、单摆与共振",
+            "note": "偏离平衡位置的位移为 x，回复加速度与位移成正比且反向。位移、速度与加速度的相位不同。",
+            "formula": "x = A cos(ωt + φ)；a = −ω²x；T = 2π/ω",
+            "condition": "过平衡位置时速率最大，简谐模型的回复加速度为零。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "单摆与弹簧振子",
+                "uid": "p9b1n1",
+                "note": "小摆角、轻细绳且摆球可视作质点时，单摆周期由摆长和重力加速度决定。理想弹簧振子周期由质量和劲度决定。",
+                "formula": "T摆 ≈ 2π√(ℓ/g)；T弹 = 2π√(m/k)",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "受迫振动与共振",
+                "uid": "p9b1n2",
+                "note": "稳定的受迫振动频率等于驱动力频率。阻尼较小时，驱动频率接近固有频率出现明显共振。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：单摆测 g",
+                "uid": "p9b1n3",
+                "note": "摆长从悬点量到摆球球心；小角度释放，从平衡位置计数多个周期。改变摆长并用 T²–ℓ 拟合。",
+                "formula": "g = 4π²ℓ/T²",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "再看相位怎样传播",
+            "uid": "p9b2",
+            "subtitle": "机械波、图像与多普勒效应",
+            "note": "波传播的是振动状态和能量，介质质点通常只在各自平衡位置附近振动。频率由波源决定，波速主要看介质。",
+            "formula": "v = λf = λ/T",
+            "condition": "x–t 振动图看同一质点，y–x 波形图看同一时刻的不同质点。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "横波、纵波与传播图像",
+                "uid": "p9b2n1",
+                "note": "横波质点振动方向与传播方向垂直，纵波与传播方向平行。已知波形与传播方向，可把波形平移小段判断质点下一刻的位移变化。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "干涉、衍射和多普勒效应",
+                "uid": "p9b2n2",
+                "note": "相干波可形成稳定干涉图样；障碍物或孔的尺寸接近或小于波长时衍射明显。声源与观察者迎面接近时，接收频率通常升高。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用光线描述折射",
+            "uid": "p9b3",
+            "subtitle": "折射率、全反射与光纤",
+            "note": "角度以法线为基准。光从高折射率介质射向低折射率介质时，入射角大于临界角发生全反射。",
+            "formula": "n₁sin i = n₂sin r；n = c/v；sin C = n₂/n₁（n₁＞n₂）",
+            "condition": ""
+          },
+          "children": [
+            {
+              "data": {
+                "text": "实验：测介质折射率",
+                "uid": "p9b3n1",
+                "note": "用插针等方法确定入射、折射光线，分别量其与法线的夹角。空气射入玻璃时可近似用 n = sin i/sin r。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用波解释光的现象",
+            "uid": "p9b4",
+            "subtitle": "干涉、衍射、偏振与激光",
+            "note": "稳定干涉需要相干光；窄缝会带来明显衍射；光可出现偏振，体现其横波特性。",
+            "formula": "Δx = Lλ/d（双缝、小角度）",
+            "condition": "条纹间距取相邻同类条纹间距离。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "实验：双缝测光波长",
+                "uid": "p9b4n1",
+                "note": "测双缝间距 d、缝到屏距离 L；用多条条纹跨越的总距离除以对应间隔数，求平均 Δx。",
+                "formula": "λ = dΔx/L",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "光的应用",
+                "uid": "p9b4n2",
+                "note": "激光方向性、单色性和相干性通常较好，可联系测距、光通信与干涉测量。偏振片可用于减少部分反射眩光。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "双缝装置中，换成波长更长的单色光，其他条件相同，条纹间距怎样变化？",
+      "answer": "条纹间距增大。小角度近似下 Δx = Lλ/d，缝到屏距离 L 和缝间距 d 不变，间距与波长成正比。"
+    },
+    "related": [
+      3,
+      7,
+      9
+    ]
+  },
+  {
+    "book": "选择性必修第三册",
+    "source": "原附件第 40–43 页，热学按教材补充",
+    "question": "怎样从分子统计、能级和核反应理解物质的微观变化？",
+    "tree": {
+      "data": {
+        "text": "热学、量子与原子核",
+        "uid": "p10"
+      },
+      "children": [
+        {
+          "data": {
+            "text": "从分子热运动到气体状态",
+            "uid": "p10b1",
+            "subtitle": "分子动理论、固液气与理想气体",
+            "note": "温度反映分子热运动的平均动能。气体压强来自大量分子碰撞器壁，宏观规律具有统计性。晶体有确定的熔点，液体表面张力与表面分子相互作用有关。",
+            "formula": "pV = nRT；同一质量理想气体 pV/T = 常量",
+            "condition": "温度用热力学温度 K，压强用绝对压强。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "等温、等容和等压",
+                "uid": "p10b1n1",
+                "note": "固定物质的量时，等温 pV 恒定，等容 p/T 恒定，等压 V/T 恒定。比较状态时先检查哪个量保持不变。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "内能与热力学定律",
+                "uid": "p10b1n2",
+                "note": "以气体吸热 Q＞0、外界对气体做功 W＞0 为约定，有 ΔU = Q + W。理想气体内能只随温度变化；热力学第二定律规定自发过程的方向。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "实验：油膜法估分子大小",
+                "uid": "p10b1n3",
+                "note": "把已知体积的纯油酸在水面近似铺成一层，以体积除以面积估计分子直径。留意浓度换算和面积估计。",
+                "formula": "d ≈ V油酸/S",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "设计实验的基本步骤",
+                "uid": "p10b1n4",
+                "note": "把问题写成可检验的定量关系，确定自变量、因变量和控制变量，选择量程与精度，再用多次测量和图像比较模型与数据。",
+                "formula": "",
+                "condition": "异常点先核查记录和操作，凭明确依据决定是否剔除。"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用量子解释光电效应",
+            "uid": "p10b2",
+            "subtitle": "光子、物质波与不确定关系",
+            "note": "每个光子携带能量 hν。光电效应、康普顿效应支持光的粒子性，电子衍射显示物质粒子的波动性。",
+            "formula": "E光子 = hν；p光子 = h/λ；λ德布罗意 = h/p",
+            "condition": "光电效应有截止频率。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "光电效应方程",
+                "uid": "p10b2n1",
+                "note": "达到截止频率，光电子最大初动能由频率和逸出功决定。遏止电压大小 U_c 可用于测最大初动能。",
+                "formula": "Eₖ,max = hν − W₀ = eU_c",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "位置与动量的不确定性",
+                "uid": "p10b2n2",
+                "note": "位置与同方向动量的不确定度满足 ΔxΔpₓ ≥ ℏ/2。用波粒二象性理解微观规律。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用能级解释原子光谱",
+            "uid": "p10b3",
+            "subtitle": "电子、核式模型与玻尔能级",
+            "note": "阴极射线研究推动电子的发现；α 粒子大角度散射支持原子质量和正电荷集中在小体积内。能级跃迁解释氢原子的线状光谱。",
+            "formula": "hν = |E高 − E低|；氢原子 Eₙ ≈ −13.6 eV/n²",
+            "condition": ""
+          },
+          "children": [
+            {
+              "data": {
+                "text": "发射、吸收与电离",
+                "uid": "p10b3n1",
+                "note": "从高能级向低能级跃迁时发射光子。吸收跃迁的光子能量要匹配能级差，达到电离阈值则可使电子脱离。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "data": {
+            "text": "用守恒分析核变化",
+            "uid": "p10b4",
+            "subtitle": "衰变、结合能、裂变与聚变",
+            "note": "同位素质子数相同、质量数可不同。核反应方程先配平质量数和电荷数，再按始末静质量差求能量变化。",
+            "formula": "N = N₀(½)ᵗ⁄ᵀ；释放能 Q = (m初 − m末)c²",
+            "condition": "半衰期描述大量原子核的统计规律。"
+          },
+          "children": [
+            {
+              "data": {
+                "text": "三种常见衰变",
+                "uid": "p10b4n1",
+                "note": "α 衰变放出氦核，质量数减 4、电荷数减 2；β⁻ 衰变放出电子，质量数不变、核电荷数加 1；γ 跃迁发出高能光子。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            },
+            {
+              "data": {
+                "text": "核能与防护",
+                "uid": "p10b4n2",
+                "note": "重核裂变和轻核聚变均可能释放能量，释放能量的反应中生成物的总结合能增大。比结合能反映平均每个核子的结合程度，辐射防护可联系距离、时间与屏蔽。",
+                "formula": "",
+                "condition": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "quiz": {
+      "prompt": "单色光频率高于金属的截止频率，只增加光强，光电子最大初动能会怎样？",
+      "answer": "最大初动能不变，因为 Eₖ,max = hν − W₀。其他条件相同且未饱和时，单位时间逸出电子数可增加。"
+    },
+    "related": [
+      3,
+      7,
+      8
+    ]
+  }
+];
+const $ = (id) => document.getElementById(id);
+
+function make(tag, className, caption) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (caption !== undefined) el.textContent = caption;
+  return el;
+}
+
+function button(className, caption, action) {
+  const element = make('button', className, caption);
+  element.type = 'button';
+  element.addEventListener('click', action);
+  return element;
+}
+
+function readStorage(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+function writeStorage(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+
+const storageKey = 'gd-physics-map.v1';
+const saved = readStorage(storageKey);
+const pages = Array.isArray(saved?.pages) && saved.pages.length === MIND_MAP_DATA.length
+  ? saved.pages : structuredClone(MIND_MAP_DATA);
+const settings = readStorage(storageKey + '.display') || {};
+const expanded = new Map();
+const relatedNames = [
+  ['速度与加速度 → 受力分析', '直线分运动 → 曲线运动'],
+  ['用图像读 a → 直线运动', '径向合外力 → 圆周运动', '用合力做的功求速度 → 功、能与动量'],
+  ['用合力求加速度 → 牛顿定律', '用能量处理竖直圆周 → 功与能', '平抛分解法 → 电场偏转'],
+  ['瞬时受力与加速度 → 牛顿定律', '轨道与圆周运动 → 万有引力', '守恒观念 → 振动能量'],
+  ['速度分解 → 带电粒子偏转', '电场力的功 → 动能定理', '比较电场力与磁场力 → 洛伦兹力'],
+  ['电势差与电场储能 → 静电场', '电流在磁场中受力 → 安培力', '感应电源与交流 → 电磁感应'],
+  ['圆心、半径和周期 → 曲线运动', '电加速与磁偏转 → 静电场', '磁通量的变化 → 电磁感应'],
+  ['电能损耗 → 焦耳定律', '磁通与磁力 → 磁场', '波长与频率 → 波与光'],
+  ['振子的动能与势能 → 功与能', '电磁波与频谱 → 电磁波', '光的粒子性 → 光电效应'],
+  ['热力学第一定律 → 能量守恒', '可见光与辐射 → 电磁波', '干涉与衍射 → 光的波动性']
+];
+const defaultSearch = ['牛顿第二定律', '动量守恒', '洛伦兹力', '双缝', '半衰期'];
+let pageIndex = 0;
+let selectedId = '';
+let searchMode = false;
+let printOne = false;
+let editingParent = null;
+let statusTimer;
+
+function notifyUser(message) {
+  clearTimeout(statusTimer);
+  $('status').textContent = message;
+  $('status').hidden = false;
+  statusTimer = setTimeout(() => { $('status').hidden = true; }, 3600);
+}
+
+function openDialog(id) {
+  const prior = document.querySelector('dialog[open]');
+  if (prior) prior.close();
+  $(id).showModal();
+}
+
+function pageTree(index = pageIndex) { return pages[index].tree; }
+function number(index) { return String(index + 1).padStart(2, '0'); }
+function nodeList(index = pageIndex) {
+  const root = pageTree(index);
+  return [{ node: root, parent: null }, ...root.children.flatMap((branch) => [
+    { node: branch, parent: root },
+    ...branch.children.map((leaf) => ({ node: leaf, parent: branch }))
+  ])];
+}
+
+function drawNavigation() {
+  const chapterButtons = pages.map(({ tree }, index) => {
+    const item = button('chapter', undefined, () => goTo(index));
+    item.append(make('span', 'ch-num', number(index)), make('span', '', tree.data.text));
+    return item;
+  });
+  $('chapters').replaceChildren(...chapterButtons);
+  $('chapter-select').replaceChildren(...pages.map(({ tree }, index) => {
+    const option = make('option', '', number(index) + '  ' + tree.data.text);
+    option.value = index;
+    return option;
+  }));
+}
+
+function syncNavigation() {
+  [...$('chapters').children].forEach((item, index) => {
+    if (index === pageIndex) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+  $('chapter-select').value = pageIndex;
+  $('previous').disabled = pageIndex === 0;
+  $('next').disabled = pageIndex === pages.length - 1;
+}
+
+function showPage(index, targetId) {
+  pageIndex = index;
+  const page = pages[index];
+  const root = page.tree;
+  if (!expanded.has(index)) expanded.set(index, new Set());
+  const selected = nodeList().find(({ node }) => node.data.uid === targetId);
+  selectedId = (selected?.node ?? root.children[0] ?? root).data.uid;
+  if (selected?.parent && selected.parent !== root) expanded.get(index).add(selected.parent.data.uid);
+
+  $('book').textContent = page.book;
+  $('page-title').textContent = root.data.text;
+  $('page-question').textContent = page.question;
+  $('page-count').textContent = number(index) + ' / ' + pages.length;
+  $('quiz-prompt').textContent = page.quiz.prompt;
+  $('quiz-answer').textContent = page.quiz.answer;
+  setAnswer(false);
+  $('attachment-ref').textContent = page.source;
+  $('related').replaceChildren(...page.related.map((target, position) =>
+    button('', relatedNames[index][position] || pageTree(target).data.text, () => goTo(target))
+  ));
+  syncNavigation();
+  renderMap();
+  renderDetail();
+  $('map-scroll').scrollTop = 0;
+  if (targetId) requestAnimationFrame(() => {
+    document.querySelector('#map .chosen')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  document.title = root.data.text + ' · ' + MIND_MAP_TITLE;
+}
+
+function goTo(index, nodeId, jump = true) {
+  if (index < 0 || index >= pages.length) return;
+  const newHash = '#p' + (index + 1);
+  if (location.hash !== newHash) history.pushState(null, '', newHash);
+  if (jump) window.scrollTo(0, 0);
+  showPage(index, nodeId);
+}
+
+function loadHash() {
+  const raw = /^#p(\d+)$/.exec(location.hash);
+  const index = raw ? Number(raw[1]) - 1 : 0;
+  showPage(index >= 0 && index < pages.length ? index : 0);
+}
+
+function chooseNode(id, scrollOnMobile = true) {
+  selectedId = id;
+  document.querySelectorAll('#map [data-node]').forEach((element) => {
+    const selected = element.dataset.node === id;
+    element.classList.toggle('chosen', selected);
+    element.setAttribute('aria-pressed', selected);
+  });
+  renderDetail();
+  if (scrollOnMobile && matchMedia('(max-width: 930px)').matches) {
+    $('detail').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+}
+
+function mapButton(className, node, label) {
+  const item = button(className, label, () => chooseNode(node.data.uid));
+  item.dataset.node = node.data.uid;
+  item.classList.toggle('chosen', node.data.uid === selectedId);
+  item.setAttribute('aria-pressed', node.data.uid === selectedId);
+  return item;
+}
+
+function renderMap() {
+  const root = pageTree();
+  const rootButton = mapButton('map-root', root);
+  rootButton.append(make('small', '', '专题总览'), make('span', '', root.data.text));
+  const branches = make('ul', 'branches');
+  const visible = expanded.get(pageIndex);
+  for (const node of root.children) {
+    const data = node.data;
+    const branch = make('li', 'branch');
+    const row = make('div', 'branch-line');
+    const copy = mapButton('branch-copy', node);
+    copy.append(make('strong', '', data.text));
+    if (data.subtitle) copy.append(make('small', '', data.subtitle));
+    row.append(copy);
+    branch.append(row);
+    if (node.children.length) {
+      const leaves = make('ul', 'leaves');
+      leaves.id = 'children-' + data.uid;
+      leaves.hidden = !visible.has(data.uid);
+      for (const child of node.children) {
+        const li = make('li');
+        li.append(mapButton('leaf', child, child.data.text));
+        leaves.append(li);
+      }
+      const toggle = button('branch-toggle', '', () => {
+        if (visible.has(data.uid)) {
+          visible.delete(data.uid);
+          if (node.children.some((child) => child.data.uid === selectedId)) chooseNode(data.uid, false);
+        } else visible.add(data.uid);
+        updateToggle(toggle, leaves, node);
+      });
+      toggle.setAttribute('aria-controls', leaves.id);
+      updateToggle(toggle, leaves, node);
+      row.append(toggle);
+      branch.append(leaves);
+    }
+    branches.append(branch);
+  }
+  $('map').replaceChildren(rootButton, branches);
+  if (!root.children.length) branches.hidden = true;
+}
+
+function updateToggle(toggle, leaves, node) {
+  const open = expanded.get(pageIndex).has(node.data.uid);
+  toggle.textContent = open ? '−' : '+';
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', (open ? '收起 ' : '展开 ') + node.data.text);
+  leaves.hidden = !open;
+}
+
+function renderDetail() {
+  const root = pageTree();
+  const { node, parent } = nodeList().find((item) => item.node.data.uid === selectedId) || { node: root, parent: null };
+  const data = node.data;
+  $('detail-level').textContent = !parent ? '总览' : parent === root ? '主分支' : '知识点';
+  const detail = $('detail-content');
+  detail.replaceChildren();
+  if (parent) detail.append(make('p', 'detail-path', parent.data.text));
+  detail.append(make('h3', '', data.text));
+  const note = data.note || (!parent ? pages[pageIndex].question : '');
+  if (note) detail.append(make('p', '', note));
+  if (!parent && node.children.length) {
+    const list = make('ul');
+    for (const child of node.children) list.append(make('li', '', child.data.text));
+    detail.append(list);
+  }
+  if (data.formula) detail.append(make('p', 'formula', data.formula));
+  if (data.condition) {
+    const condition = make('p', 'condition');
+    condition.append(make('b', '', '留意'), document.createTextNode(data.condition));
+    detail.append(condition);
+  }
+}
+
+function setAnswer(show) {
+  $('reveal').setAttribute('aria-expanded', show);
+  $('quiz-answer').hidden = !show;
+  $('reveal').textContent = show ? '收起解析' : '查看解析';
+}
+
+function collapseAll() {
+  const item = nodeList().find(({ node }) => node.data.uid === selectedId);
+  if (item?.parent && item.parent !== pageTree()) selectedId = item.parent.data.uid;
+  expanded.get(pageIndex).clear();
+  renderMap();
+  renderDetail();
+  $('map-scroll').scrollTop = 0;
+}
+
+const experimentPattern = /^(实验：|感应方向实验|斜抛与平抛实验|碰撞、反冲与验证|电阻率与小灯泡|测电源电动势和内阻|电表改装与仪器|交流发电与示波器|逻辑电路与传感器|设计实验的基本步骤)/;
+function normalize(text) {
+  return text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+}
+
+function renderSearch() {
+  const query = normalize($('query').value);
+  const results = $('results');
+  results.replaceChildren();
+  if (!query && !searchMode) {
+    $('match-summary').textContent = '常用搜索';
+    for (const word of defaultSearch) results.append(button('result', word, () => {
+      $('query').value = word;
+      renderSearch();
+      $('query').focus();
+    }));
+    return;
+  }
+  const matches = pages.flatMap((page, index) => nodeList(index).flatMap(({ node, parent }) => {
+    const { text, subtitle, note, formula, condition } = node.data;
+    const searchable = normalize([text, subtitle, note, formula, condition].filter(Boolean).join(' '));
+    if (searchMode && !experimentPattern.test(text)) return [];
+    if (query && !searchable.includes(query) && !normalize(page.tree.data.text).includes(query)) return [];
+    return [{ index, node, parent, rank: query && normalize(text).includes(query) ? 0 : 1 }];
+  })).sort((a, b) => a.rank - b.rank);
+  $('match-summary').textContent = matches.length ? '找到 ' + matches.length + ' 个节点' : '没有匹配节点，试试更短的关键词。';
+  for (const { index, node, parent } of matches) {
+    const result = button('result', undefined, () => {
+      $('search-dialog').close();
+      goTo(index, node.data.uid);
+    });
+    result.append(make('span', '', node.data.text), make('small', '', [
+      number(index) + ' ' + pageTree(index).data.text,
+      parent && parent !== pageTree(index) ? parent.data.text : node.data.subtitle
+    ].filter(Boolean).join(' · ')));
+    results.append(result);
+  }
+}
+
+function showSearch(experiments = false) {
+  searchMode = experiments;
+  $('search-heading').textContent = experiments ? '实验索引' : '查找知识点';
+  $('query').value = '';
+  $('query').placeholder = experiments ? '筛选实验，例如「单摆」「电阻率」' : '输入「动量」「洛伦兹力」或「Eₖ」';
+  openDialog('search-dialog');
+  renderSearch();
+  $('query').focus();
+}
+
+const editFields = { text: 'edit-title', subtitle: 'edit-subtitle', note: 'edit-note', formula: 'edit-formula', condition: 'edit-condition' };
+
+function openEdit(parentToAdd = null) {
+  const item = nodeList().find(({ node }) => node.data.uid === selectedId);
+  if (!item) return;
+  editingParent = parentToAdd;
+  const data = editingParent ? {} : item.node.data;
+  const isRoot = !item.parent && !editingParent;
+  const isLeaf = item.parent && item.parent !== pageTree();
+  $('edit-heading').textContent = editingParent ? '添加子节点' : '编辑节点';
+  $('edit-intro').textContent = editingParent ? '将添加到「' + editingParent.data.text + '」。' : '修改保存在当前浏览器。';
+  $('edit-fields').hidden = isRoot;
+  $('add-node').hidden = !!editingParent || !!isLeaf;
+  $('remove-node').hidden = !!editingParent || isRoot;
+  for (const [property, id] of Object.entries(editFields)) $(id).value = data[property] || '';
+  if (!$('edit-dialog').open) openDialog('edit-dialog');
+  $('edit-title').focus();
+}
+
+function persistEdit(id) {
+  const preserved = writeStorage(storageKey, { pages });
+  $('edit-dialog').close();
+  drawNavigation();
+  showPage(pageIndex, id);
+  buildPrint();
+  notifyUser(preserved ? '修改已保存' : '修改已应用。当前浏览器无法保存，关闭前可导出 JSON。');
+}
+
+function commitEdit(event) {
+  event.preventDefault();
+  const current = nodeList().find(({ node }) => node.data.uid === selectedId)?.node;
+  if (!current) return;
+  const title = $('edit-title').value.trim();
+  if (!title) {
+    $('edit-title').focus();
+    return;
+  }
+  const target = editingParent
+    ? { data: { uid: 'user-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) }, children: [] }
+    : current;
+  for (const [property, id] of Object.entries(editFields)) {
+    if (property === 'text' || target !== pageTree()) target.data[property] = $(id).value.trim();
+  }
+  if (editingParent) {
+    editingParent.children.push(target);
+    editingParent = null;
+  }
+  persistEdit(target.data.uid);
+}
+
+function removeNode() {
+  const current = nodeList().find(({ node }) => node.data.uid === selectedId);
+  if (!current?.parent) return;
+  const suffix = current.node.children.length ? '及其子节点' : '';
+  if (!confirm('删除「' + current.node.data.text + '」' + suffix + '？')) return;
+  current.parent.children.splice(current.parent.children.indexOf(current.node), 1);
+  persistEdit(current.parent.data.uid);
+}
+
+function display(settingsToApply) {
+  const theme = settingsToApply.theme === 'night' ? 'night' : THEME;
+  const layout = settingsToApply.layout === 'catalogOrganization' ? 'catalogOrganization' : LAYOUT;
+  document.documentElement.dataset.theme = theme;
+  $('map').dataset.layout = layout;
+  $('theme').value = theme;
+  $('layout').value = layout;
+}
+
+function saveSettings() {
+  const next = { theme: $('theme').value, layout: $('layout').value };
+  display(next);
+  writeStorage(storageKey + '.display', next);
+}
+
+function buildPrint() {
+  const pageList = printOne ? [{ page: pages[pageIndex], index: pageIndex }] : pages.map((page, index) => ({ page, index }));
+  $('print-content').replaceChildren(...pageList.map(({ page, index }) => {
+    const sheet = make('section', 'print-sheet');
+    const head = make('header', 'print-head');
+    head.append(make('small', '', number(index) + ' / ' + pages.length + '　' + page.book + '　／　' + page.source));
+    head.append(make('h1', '', page.tree.data.text), make('p', '', page.question));
+    const branches = make('div', 'print-branches');
+    for (const { data, children } of page.tree.children) {
+      const article = make('article', 'print-branch');
+      article.append(make('h2', '', data.text));
+      if (data.note) article.append(make('p', '', data.note));
+      if (data.formula) article.append(make('p', 'print-formula', data.formula));
+      if (data.condition) article.append(make('p', 'print-note', '留意　' + data.condition));
+      const list = make('ul');
+      for (const child of children) {
+        const li = make('li');
+        const childName = make('strong', '', child.data.text);
+        li.append(childName);
+        if (child.data.formula) li.append(document.createTextNode('　' + child.data.formula));
+        list.append(li);
+      }
+      if (children.length) article.append(list);
+      branches.append(article);
+    }
+    const quiz = make('div', 'print-quiz');
+    quiz.append(make('p', '', '自测　' + page.quiz.prompt), make('p', '', '解析　' + page.quiz.answer));
+    sheet.append(head, branches, quiz);
+    return sheet;
+  }));
+}
+
+function printPages(one) {
+  $('export-dialog').close();
+  printOne = one;
+  buildPrint();
+  window.print();
+  printOne = false;
+  buildPrint();
+}
+
+function downloadBlob(blob, fileName) {
+  const href = URL.createObjectURL(blob);
+  const link = make('a');
+  link.href = href;
+  link.download = fileName;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 30000);
+}
+
+const svgNamespace = 'http://www.w3.org/2000/svg';
+function svgNode(tag, attrs, content) {
+  const element = document.createElementNS(svgNamespace, tag);
+  for (const [key, val] of Object.entries(attrs)) element.setAttribute(key, val);
+  if (content) element.textContent = content;
+  return element;
+}
+
+function makeExportMap() {
+  const root = pageTree();
+  const rows = root.children;
+  const font = 'Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif';
+  const context = make('canvas').getContext('2d');
+  const width = 1240;
+  const positions = [];
+  let top = 114;
+  for (const row of rows) {
+    const height = Math.max(74, row.children.length * 40);
+    positions.push({ row, top, height });
+    top += height + 13;
+  }
+  const height = Math.max(280, top + 26);
+  const svg = svgNode('svg', { width, height, viewBox: '0 0 ' + width + ' ' + height, 'font-family': font });
+
+  function drawRect(x, y, w, h, fill, stroke, rx = 8) {
+    svg.append(svgNode('rect', { x, y, width: w, height: h, rx, fill, stroke }));
+  }
+  function drawText(value, x, y, maxWidth, size = 16, fill = '#18324a', weight = 500) {
+    context.font = weight + ' ' + size + 'px ' + font;
+    const lines = [];
+    let line = '';
+    for (const char of value) {
+      if (line && context.measureText(line + char).width > maxWidth) {
+        lines.push(line);
+        line = char;
+      } else line += char;
+    }
+    lines.push(line);
+    lines.forEach((text, index) => svg.append(svgNode('text', { x, y: y + index * (size + 5), fill, 'font-size': size, 'font-weight': weight }, text)));
+  }
+  function drawPath(d) { svg.append(svgNode('path', { d, stroke: '#89a9bd', fill: 'none', 'stroke-width': 2 })); }
+
+  drawRect(0, 0, width, height, '#edf2f6', 'none', 0);
+  drawRect(0, 0, width, 89, '#102e46', 'none', 0);
+  drawText('高中物理　' + number(pageIndex) + ' / ' + pages.length + '　' + pages[pageIndex].book, 34, 31, 1150, 16, '#c8e2f0');
+  drawText(root.data.text, 34, 65, 1150, 25, '#ffffff', 700);
+  const mid = (positions[0]?.top ?? 125) + (top - (positions[0]?.top ?? 114)) / 2;
+  drawRect(32, mid - 40, 260, 80, '#17405b', 'none');
+  drawText(root.data.text, 49, mid - 3, 224, 18, '#ffffff', 700);
+  for (const { row, top: rowTop, height: h } of positions) {
+    const center = rowTop + h / 2;
+    drawPath('M292 ' + mid + ' H322 V' + center + ' H355');
+    drawRect(355, center - 32, 310, 64, '#ffffff', '#85abc0');
+    drawText(row.data.text, 367, center - 1, 286, 16, '#164b67', 700);
+    if (row.data.subtitle && row.data.text.length < 16) drawText(row.data.subtitle, 367, center + 19, 286, 12, '#526c80');
+    row.children.forEach((leaf, index) => {
+      const y = rowTop + index * 40 + 20;
+      drawPath('M665 ' + center + ' H697 V' + y + ' H730');
+      drawRect(730, y - 17, 476, 34, '#ffffff', '#bed0dd', 6);
+      drawText(leaf.data.text, 743, y + 5, 449, 14);
+    });
+  }
+  return { xml: new XMLSerializer().serializeToString(svg), width, height };
+}
+
+async function savePicture(type) {
+  const { xml, width, height } = makeExportMap();
+  const svg = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+  const name = pageTree().data.text + '.' + type;
+  if (type === 'svg') {
+    downloadBlob(svg, name);
+    return;
+  }
+  const href = URL.createObjectURL(svg);
+  try {
+    const graphic = new Image();
+    graphic.src = href;
+    await graphic.decode();
+    const canvas = make('canvas');
+    canvas.width = width * 2;
+    canvas.height = height * 2;
+    canvas.getContext('2d').drawImage(graphic, 0, 0, canvas.width, canvas.height);
+    const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!png) throw new Error('PNG export failed');
+    downloadBlob(png, name);
+  } catch {
+    notifyUser('此浏览器的 PNG 转换失败，可以导出 SVG。');
+  } finally {
+    URL.revokeObjectURL(href);
+  }
+}
+
+$('open-search').onclick = () => showSearch();
+$('open-settings').onclick = () => openDialog('settings-dialog');
+$('open-export').onclick = () => openDialog('export-dialog');
+$('open-edit').onclick = () => openEdit();
+$('query').oninput = renderSearch;
+$('query').onkeydown = (event) => {
+  if (event.key === 'Enter' && !event.isComposing) $('results').querySelector('button')?.click();
+  if (event.key === 'ArrowDown') $('results').querySelector('button')?.focus();
+};
+$('chapter-select').onchange = (event) => goTo(Number(event.target.value));
+$('previous').onclick = () => goTo(pageIndex - 1);
+$('next').onclick = () => goTo(pageIndex + 1);
+$('expand').onclick = () => {
+  expanded.set(pageIndex, new Set(pageTree().children.map((node) => node.data.uid)));
+  renderMap();
+};
+$('collapse').onclick = collapseAll;
+$('reveal').onclick = () => setAnswer($('quiz-answer').hidden);
+$('edit-form').onsubmit = commitEdit;
+$('add-node').onclick = () => openEdit(nodeList().find(({ node }) => node.data.uid === selectedId)?.node);
+$('remove-node').onclick = removeNode;
+$('layout').onchange = saveSettings;
+$('theme').onchange = saveSettings;
+$('print-all').onclick = () => printPages(false);
+$('print-page').onclick = () => printPages(true);
+$('save-svg').onclick = () => savePicture('svg');
+$('save-png').onclick = () => savePicture('png');
+$('save-json').onclick = () => downloadBlob(new Blob([JSON.stringify(pages, null, 2)], { type: 'application/json;charset=utf-8' }), MIND_MAP_TITLE + '.json');
+document.querySelectorAll('[data-close]').forEach((element) => {
+  element.onclick = () => element.closest('dialog').close();
+});
+document.querySelectorAll('[data-sources]').forEach((element) => { element.onclick = () => openDialog('sources-dialog'); });
+document.querySelectorAll('[data-experiments]').forEach((element) => { element.onclick = () => showSearch(true); });
+document.addEventListener('keydown', (event) => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.target.matches('input, textarea, select') || document.querySelector('dialog[open]')) return;
+  event.preventDefault();
+  showSearch();
+});
+window.addEventListener('popstate', loadHash);
+window.addEventListener('hashchange', loadHash);
+window.addEventListener('beforeprint', buildPrint);
+drawNavigation();
+display(settings);
+loadHash();
+buildPrint();
+</script>
+
+  </body>
+</html>
